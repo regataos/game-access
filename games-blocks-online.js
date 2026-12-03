@@ -5,7 +5,7 @@ function showFreeGameHome() {
     // Jogo 1 (Bloco 1)
     const game1 = {
         title: "Strange Antiquities",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=be0c2381",
         end: isPt ? "10 de dezembro" : "december 10",
         desc: "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice t..."
     };
