@@ -4,19 +4,19 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Firestone \u2013 Idle Clicker Online RPG",
+        title: "Strange Antiquities",
         img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png",
-        end: isPt ? "03 de dezembro" : "december 03",
-        desc: "*Firestone: Online Idle RPG* \u00e9 um jogo de fantasia multiplayer. Colete her\u00f3is, atualize seus equipamentos e habilidades e envie..."
+        end: isPt ? "10 de dezembro" : "december 10",
+        desc: "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice t..."
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
-    const hasGame2 = true;
+    const hasGame2 = false;
     const game2 = hasGame2 ? {
-        title: "Bread and Fred",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-2.png",
-        end: isPt ? "03 de dezembro" : "december 03",
-        desc: "Grab your best bud for help in this new co-op challenge to help two adorable penguins, Bread and Fred, reach the top of the sno..."
+        title: null,
+        img: null,
+        end: isPt ? null : null,
+        desc: null
     } : null;
 
     function applyBlocks() {
