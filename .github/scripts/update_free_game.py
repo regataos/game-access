@@ -9,6 +9,7 @@ Suporta 1 ou 2 jogos simultâneos:
 - Fallback automático: Se houver apenas 1 jogo gratuito, restaura o Xonotic original no Bloco 2.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -42,21 +43,32 @@ def clean_summary(text):
     return first_part
 
 def download_game_image(url, output_path):
+    """Baixa a imagem e retorna o prefixo SHA-256 para cache-busting, ou None em caso de erro."""
     if not url:
-        return False
+        return None
     try:
         req = urllib.request.Request(
             url,
             headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
         )
         with urllib.request.urlopen(req, timeout=30) as resp:
-            with open(output_path, "wb") as f:
-                f.write(resp.read())
-        print(f"Imagem baixada com sucesso: {output_path} ({os.path.getsize(output_path)} bytes)")
-        return True
+            data = resp.read()
+        with open(output_path, "wb") as f:
+            f.write(data)
+        img_hash = hashlib.sha256(data).hexdigest()[:8]
+        print(f"Imagem baixada com sucesso: {output_path} ({len(data)} bytes, v={img_hash})")
+        return img_hash
     except Exception as e:
         print(f"Aviso: Não foi possível baixar imagem de {url}: {e}", file=sys.stderr)
-        return False
+        return None
+
+
+def cache_game_image(game, images_dir, filename):
+    """Salva a imagem localmente em images_dir e atualiza game['img'] com ?v=<hash>."""
+    local_path = os.path.join(images_dir, filename)
+    img_hash = download_game_image(game.get("img"), local_path)
+    if img_hash:
+        game["img"] = f"{RAW_GITHUB_BASE}/{filename}?v={img_hash}"
 
 def fetch_active_free_games():
     req = urllib.request.Request(
@@ -242,18 +254,12 @@ def main():
     images_dir = os.path.join(base_dir, "images")
     os.makedirs(images_dir, exist_ok=True)
 
-    # Processar imagem do jogo 1
-    g1 = games[0]
-    img1_local = os.path.join(images_dir, "free-game-1.png")
-    if download_game_image(g1.get("img"), img1_local):
-        g1["img"] = f"{RAW_GITHUB_BASE}/free-game-1.png"
+    # Processar imagem do jogo 1 e jogo 2 (ou remover sobra do jogo 2)
+    cache_game_image(games[0], images_dir, "free-game-1.png")
 
-    # Processar imagem do jogo 2 (se houver)
     img2_local = os.path.join(images_dir, "free-game-2.png")
     if len(games) > 1:
-        g2 = games[1]
-        if download_game_image(g2.get("img"), img2_local):
-            g2["img"] = f"{RAW_GITHUB_BASE}/free-game-2.png"
+        cache_game_image(games[1], images_dir, "free-game-2.png")
     elif os.path.exists(img2_local):
         try:
             os.remove(img2_local)

@@ -1,15 +1,14 @@
-name: Update Epic Games Weekly Free Game
+name: Update Epic Games Free Game
 
 on:
   schedule:
     # A Epic vira os jogos às 11:00 EST/EDT: 15:00 UTC (verão EUA) ou 16:00 UTC (inverno EUA).
+    # Durante a campanha de fim de ano (até 10/01/2027), o workflow executa diariamente; após essa data, apenas às quintas.
     # Minutos quebrados reduzem a fila de jobs agendados no GitHub Actions.
-    # Quinta-feira às 16:17 UTC (13:17 BRT) — logo após a rotação mesmo no inverno dos EUA
-    - cron: '17 16 * * 4'
-    # Reforço na quinta-feira às 18:42 UTC (15:42 BRT)
-    - cron: '42 18 * * 4'
-    # Contingência na sexta-feira às 00:19 UTC (21:19 BRT de quinta)
-    - cron: '19 0 * * 5'
+    - cron: '07 16 * * *'
+    - cron: '37 16 * * *'
+    - cron: '23 18 * * *'
+    - cron: '19 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,13 +19,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check schedule window
+        id: schedule_window
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TODAY_BRT=$(TZ=America/Sao_Paulo date +%Y%m%d)
+          DOW_BRT=$(TZ=America/Sao_Paulo date +%u)
+          # Diário até 10/01/2027 (campanha de fim de ano da Epic); depois volta para quintas-feiras (DOW=4)
+          if [ "$TODAY_BRT" -le 20270110 ] || [ "$DOW_BRT" -eq 4 ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Fora da janela diária e não é quinta-feira (BRT: $TODAY_BRT, dia $DOW_BRT). Pulando."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout gh-pages
+        if: steps.schedule_window.outputs.should_run == 'true'
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: gh-pages
 
       - name: Checkout repository scripts
+        if: steps.schedule_window.outputs.should_run == 'true'
         uses: actions/checkout@v4
         with:
           path: main-repo
@@ -34,15 +54,18 @@ jobs:
             .github/scripts
 
       - name: Set up Python
+        if: steps.schedule_window.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Fetch and generate free game script
+        if: steps.schedule_window.outputs.should_run == 'true'
         run: |
           python3 main-repo/.github/scripts/update_free_game.py gh-pages/games-blocks-online.js
 
       - name: Commit and Push changes
+        if: steps.schedule_window.outputs.should_run == 'true'
         working-directory: gh-pages
         run: |
           git config user.name "github-actions[bot]"
@@ -51,8 +74,8 @@ jobs:
           mkdir -p images
           git add games-blocks-online.js images/
           if git diff --staged --quiet; then
-            echo "Nenhuma alteração no jogo gratuito semanal."
+            echo "Nenhuma alteração no jogo gratuito."
           else
-            git commit -m "Automated update of Epic Games weekly free game and cached images"
+            git commit -m "Automated update of Epic Games free game and cached images"
             git push origin gh-pages
           fi
