@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Strange Antiquities",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=be0c2381",
-        end: isPt ? "10 de dezembro" : "december 10",
-        desc: "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice t..."
+        title: "Skull and Bones Deluxe Edition",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=2c0765b0",
+        end: isPt ? "17 de dezembro" : "december 17",
+        desc: "Skull and Bones Deluxe Edition"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
