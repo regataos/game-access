@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Skull and Bones Deluxe Edition",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=2c0765b0",
-        end: isPt ? "17 de dezembro" : "december 17",
-        desc: "Skull and Bones Deluxe Edition"
+        title: "My Time at Sandrock",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=1d1fa2a2",
+        end: isPt ? "18 de dezembro" : "december 18",
+        desc: "My Time at Sandrock"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
