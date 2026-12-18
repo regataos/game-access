@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "My Time at Sandrock",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=1d1fa2a2",
-        end: isPt ? "18 de dezembro" : "december 18",
-        desc: "My Time at Sandrock"
+        title: "PlateUp!",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=3b36f750",
+        end: isPt ? "19 de dezembro" : "december 19",
+        desc: "PlateUp!"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
