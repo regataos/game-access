@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "PlateUp!",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=3b36f750",
-        end: isPt ? "19 de dezembro" : "december 19",
-        desc: "PlateUp!"
+        title: "1000xRESIST",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=32cccc7b",
+        end: isPt ? "20 de dezembro" : "december 20",
+        desc: "1000xRESIST"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
