@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Graveyard Keeper",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=7a9da995",
-        end: isPt ? "21 de dezembro" : "december 21",
-        desc: "Graveyard Keeper"
+        title: "Dungeon Clawler",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=71d10afa",
+        end: isPt ? "23 de dezembro" : "december 23",
+        desc: "Dungeon Clawler"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
