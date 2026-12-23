@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Dungeon Clawler",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=71d10afa",
-        end: isPt ? "23 de dezembro" : "december 23",
-        desc: "Dungeon Clawler"
+        title: "Fortune Seller",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=24452271",
+        end: isPt ? "24 de dezembro" : "december 24",
+        desc: "Fortune Seller"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
