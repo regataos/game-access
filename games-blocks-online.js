@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Sea of Stars: Sunset Edition",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=214022bf",
-        end: isPt ? "25 de dezembro" : "december 25",
-        desc: "Sea of Stars: Sunset Edition"
+        title: "DEATHLOOP",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=1f9bd1dd",
+        end: isPt ? "26 de dezembro" : "december 26",
+        desc: "DEATHLOOP"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
