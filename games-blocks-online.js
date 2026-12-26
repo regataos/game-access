@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "DEATHLOOP",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=1f9bd1dd",
-        end: isPt ? "26 de dezembro" : "december 26",
-        desc: "DEATHLOOP"
+        title: "UNBEATABLE",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=3a2baa60",
+        end: isPt ? "27 de dezembro" : "december 27",
+        desc: "UNBEATABLE"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
