@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Alien: Isolation",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=b434a612",
-        end: isPt ? "29 de dezembro" : "december 29",
-        desc: "Alien: Isolation"
+        title: "The Survivalists",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=4d518abd",
+        end: isPt ? "30 de dezembro" : "december 30",
+        desc: "The Survivalists"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
