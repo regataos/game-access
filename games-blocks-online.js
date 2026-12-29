@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Monument Valley 3",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=0ad1f3d8",
-        end: isPt ? "28 de dezembro" : "december 28",
-        desc: "Monument Valley 3"
+        title: "Alien: Isolation",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=b434a612",
+        end: isPt ? "29 de dezembro" : "december 29",
+        desc: "Alien: Isolation"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
