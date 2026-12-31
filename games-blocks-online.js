@@ -4,10 +4,10 @@ function showFreeGameHome() {
 
     // Jogo 1 (Bloco 1)
     const game1 = {
-        title: "Another Crab's Treasure",
-        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=ac5de931",
-        end: isPt ? "31 de dezembro" : "december 31",
-        desc: "Another Crab's Treasure"
+        title: "PAYDAY 3",
+        img: "https://raw.githubusercontent.com/regataos/game-access/refs/heads/gh-pages/images/free-game-1.png?v=c3f85199",
+        end: isPt ? "07 de janeiro" : "january 07",
+        desc: "PAYDAY 3"
     };
 
     // Jogo 2 (Bloco 2) - Se houver 2 jogos grátis na Epic
