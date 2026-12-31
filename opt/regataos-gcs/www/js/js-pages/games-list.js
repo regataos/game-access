@@ -71,11 +71,14 @@ function listAllGames(specifyLauncher, contentBrake) {
 						runGame = `run_game('${gamenickname}', '${launchernickname}', '${gamerun_appid}')`;
 					}
 
-					// Set the game image.
-					if (game_img1) {
+					// Set the game image: prefer local cached image first to avoid external CDN failures/timeouts.
+					const localBanner = getGamesImagePath(launchernickname, gamenickname);
+					if (localBanner && localBanner !== "false") {
+						gameBanner = localBanner;
+					} else if (game_img1) {
 						gameBanner = `url('${game_img1}')`;
 					} else {
-						gameBanner = getGamesImagePath(launchernickname, gamenickname);
+						gameBanner = "false";
 					}
 
 					// Check if the game is installed and create the game tile according to the game installation status.
